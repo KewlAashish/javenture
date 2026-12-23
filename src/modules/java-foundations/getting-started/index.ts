@@ -1,0 +1,72 @@
+import { lazy } from "react"
+import type { Chapter } from "../../../types/curriculum"
+
+export const gettingStarted: Chapter = {
+  id: "getting-started",
+
+  title: "Getting Started",
+
+  lessons: [
+    {
+      id: "what-is-programming",
+      title: "What is programming?",
+      available: true,
+      Page: lazy(() => import("./what-is-programming/WhatIsProgramming"))
+    },
+    {
+      id: "meet-java",
+      title: "Meet Java",
+      available: false
+    },
+    {
+      id: "first-java-program",
+      title: "Your first Java program",
+      available: false
+    },
+    {
+      id: "java-execution",
+      title: "How Java executes",
+      available: false
+    },
+    {
+      id: "jdk-jre-jvm",
+      title: "JDK, JRE and JVM",
+      available: false
+    },
+    {
+      id: "program-structure",
+      title: "Program structure",
+      available: false
+    },
+    {
+      id: "printing-output",
+      title: "Printing output",
+      available: false
+    },
+    {
+      id: "escape-sequences",
+      title: "Escape sequences",
+      available: false
+    },
+    {
+      id: "comments",
+      title: "Comments",
+      available: false
+    },
+    {
+      id: "errors",
+      title: "Understanding errors",
+      available: false
+    },
+    {
+      id: "local-setup",
+      title: "Setting up Java",
+      available: false
+    },
+    {
+      id: "boarding-pass",
+      title: "The broken boarding pass",
+      available: false
+    }
+  ]
+}
