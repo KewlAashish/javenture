@@ -1,0 +1,156 @@
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: var(--sidebar-width);
+
+  background: var(--color-sidebar);
+  color: var(--color-text-inverse);
+
+  padding: 32px 20px;
+
+  overflow-y: auto;
+  z-index: 20;
+
+  scrollbar-width: thin;
+  scrollbar-color: #36594f transparent;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 10px;
+  margin-bottom: 56px;
+
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.sidebar-brand svg {
+  color: var(--color-accent);
+}
+
+.sidebar-module {
+  padding: 0 10px;
+  margin-bottom: 24px;
+}
+
+.sidebar-module-number {
+  color: #aac3b7;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-module h2 {
+  margin-top: 6px;
+
+  font-size: 21px;
+  font-weight: 550;
+}
+
+.sidebar-chapter {
+  border-top: 1px solid #ffffff18;
+  padding: 6px 0;
+}
+
+.chapter-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 13px 10px;
+
+  font-size: 14px;
+  font-weight: 550;
+
+  text-align: left;
+
+  border-radius: var(--radius-sm);
+
+  transition: background var(--transition-default);
+}
+
+.chapter-button:hover:not(:disabled) {
+  background: var(--color-sidebar-hover);
+}
+
+.chapter-number {
+  color: #a3b9ae;
+
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-toggle {
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.sidebar-lessons {
+  animation: fade-up 300ms ease;
+}
+
+.lesson-link {
+  display: block;
+
+  width: 100%;
+
+  padding: 11px 10px 11px 36px;
+
+  color: #c5d7cd;
+
+  font-size: 14px;
+  font-weight: 450;
+
+  text-align: left;
+
+  border-radius: var(--radius-sm);
+
+  transition:
+    background var(--transition-default),
+    color var(--transition-default);
+}
+
+.lesson-link:hover:not(:disabled) {
+  background: var(--color-sidebar-hover);
+}
+
+.lesson-link.lesson-active {
+  background: var(--color-sidebar-active);
+  color: #fff5df;
+
+  box-shadow: inset 3px 0 var(--color-accent);
+}
+
+.sidebar-footer {
+  padding: 48px 10px 12px;
+
+  color: #a3b9ae;
+
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+
+    transition:
+      transform var(--transition-smooth),
+      visibility var(--transition-smooth);
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+}
