@@ -1,28 +1,14 @@
-import { useState } from "react"
-
-import { javaFoundations } from "../../content/curriculum"
-
+import { modules, pathFor, twoDigits } from "../../modules"
+import type { ActivePage } from "../../modules"
 import "./Sidebar.css"
 
 interface SidebarProps {
+  active: ActivePage
   isOpen: boolean
   onClose: () => void
 }
 
-function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const [expandedChapters, setExpandedChapters] =
-    useState<string[]>(["getting-started"])
-
-  function toggleChapter(chapterId: string) {
-    setExpandedChapters((previous) => {
-      if (previous.includes(chapterId)) {
-        return previous.filter((id) => id !== chapterId)
-      }
-
-      return [...previous, chapterId]
-    })
-  }
-
+function Sidebar({ active, isOpen, onClose }: SidebarProps) {
   return (
     <aside
       className={`sidebar ${isOpen ? "sidebar-open" : ""}`}
@@ -46,83 +32,69 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         <span>Javenture</span>
       </div>
 
-      <div className="sidebar-module">
-        <span className="sidebar-module-number">
-          Module 01
-        </span>
-
-        <h2>{javaFoundations.title}</h2>
-      </div>
 
       <nav aria-label="Course curriculum">
-        {javaFoundations.chapters.map((chapter, index) => {
-          const isExpanded =
-            expandedChapters.includes(chapter.id)
-
-          const hasLessons = chapter.lessons.length > 0
-
+        {modules.map((module, m) => {
+          const label = (
+            <>
+              <span className="sidebar-module-number">Module {twoDigits(m + 1)}</span>
+              <span className="module-title">{module.title}</span>
+            </>
+          )
+          const available = module.chapters.some(c => c.lessons.some(l => l.available))
+          if (!available) return (
+            <button disabled className="module-heading" key={module.id}>
+              {label}<small>Coming soon</small>
+            </button>
+          )
           return (
-            <div
-              className="sidebar-chapter"
-              key={chapter.id}
-            >
-              <button
-                className="chapter-button"
-                onClick={() => toggleChapter(chapter.id)}
-                aria-expanded={isExpanded}
-                disabled={!hasLessons}
-              >
-                <span className="chapter-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <span>{chapter.title}</span>
-
-                <span className="chapter-toggle">
-                  {hasLessons
-                    ? isExpanded
-                      ? "−"
-                      : "+"
-                    : ""}
-                </span>
-              </button>
-
-              {isExpanded && (
-                <div className="sidebar-lessons">
-                  {chapter.lessons.map((lesson) => {
-                    const isCurrent =
-                      lesson.id === "what-is-programming"
-
-                    return (
-                      <button
-                        key={lesson.id}
-                        className={`lesson-link ${
-                          isCurrent ? "lesson-active" : ""
-                        }`}
-                        disabled={!lesson.available}
-                        aria-current={
-                          isCurrent ? "page" : undefined
-                        }
-                        onClick={() => {
-                          window.scrollTo({
-                            top: 0,
-                            behavior: "smooth"
-                          })
-
-                          onClose()
-                        }}
-                      >
-                        {lesson.title}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
+            <details key={module.id} open={module.id === active.module.id}>
+              <summary className="module-heading">{label}</summary>
+              {module.chapters.map((chapter, c) => {
+                const heading = (
+                  <>
+                    <span className="chapter-number">{twoDigits(c + 1)}</span>
+                    {chapter.title}
+                  </>
+                )
+                if (!chapter.lessons.some(l => l.available)) return (
+                  <button className="chapter-button" disabled key={chapter.id}>
+                    {heading}
+                  </button>
+                )
+                return (
+                  <details className="sidebar-chapter" key={chapter.id}
+                    open={module === active.module && chapter === active.chapter}>
+                    <summary className="chapter-button">{heading}</summary>
+                    <div className="sidebar-lessons">
+                      {chapter.lessons.map(lesson => {
+                        if (!lesson.available) return (
+                          <button className="lesson-link" disabled key={lesson.id}>
+                            {lesson.title}
+                          </button>
+                        )
+                        const path = pathFor(module.id, chapter.id, lesson.id)
+                        const current = active.path === path
+                        return (
+                          <a key={lesson.id} href={path}
+                            className={current ? "lesson-link lesson-active" : "lesson-link"}
+                            aria-current={current ? "page" : undefined}
+                            onClick={() => {
+                              onClose()
+                              if (current) window.scrollTo(0, 0)
+                            }}>
+                            {lesson.title}
+                          </a>
+                        )
+                      })}
+                    </div>
+                  </details>
+                )
+              })}
+            </details>
           )
         })}
       </nav>
-
       <div className="sidebar-footer">
         Java field guide · Vol. 01
       </div>

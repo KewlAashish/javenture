@@ -410,3 +410,7 @@
     padding-left: 54px;
   }
 }
+#robot-lab { scroll-margin-top: 76px; }
+.playground-shortcut { padding: 22px 6% 0; }
+.playground-shortcut button { color: var(--color-primary); font-weight: 600; padding: 0; }
+.playground-shortcut button:hover { text-decoration: underline; }

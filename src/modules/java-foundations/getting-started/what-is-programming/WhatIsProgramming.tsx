@@ -1,29 +1,34 @@
-import LessonHeader from "../components/layout/LessonHeader"
+import type { LessonProps } from "../../../../types/curriculum"
+import LessonHeader from "../../../../components/layout/LessonHeader"
 
 import RobotSimulator from
-  "../components/visualizations/RobotSimulator"
+  "../../../../components/visualizations/RobotSimulator"
 
 import QuestionCard from
-  "../components/learning/QuestionCard"
+  "../../../../components/learning/QuestionCard"
 
-import DeepDive from "../components/learning/DeepDive"
+import DeepDive from "../../../../components/learning/DeepDive"
 
 import { programmingQuestions } from
-  "../content/programmingQuestions"
+  "./questions"
 
 import "./WhatIsProgramming.css"
 
-function WhatIsProgramming() {
+function WhatIsProgramming(props: LessonProps) {
   return (
     <article>
       <LessonHeader
-        chapterNumber="01"
-        chapterTitle="Getting Started"
-        title="What is programming?"
+        {...props}
         introduction="Computers follow instructions."
         description="Let's discover how a handful of simple instructions can produce surprisingly useful behaviour."
         duration={12}
       />
+
+      <div className="playground-shortcut">
+        <button onClick={() => document.getElementById("robot-lab")?.scrollIntoView()}>
+          Jump to the robot playground ↓
+        </button>
+      </div>
 
       <div className="lesson-content">
 
@@ -104,7 +109,7 @@ function WhatIsProgramming() {
           </p>
         </section>
 
-        <section className="lesson-section">
+        <section className="lesson-section" id="robot-lab">
           <span className="section-label">
             02 / Interactive playground
           </span>

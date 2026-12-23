@@ -1,8 +1,18 @@
-export interface Lesson {
+import type { ComponentType } from "react"
+
+export interface LessonProps {
+  chapterNumber: string
+  chapterTitle: string
+  title: string
+}
+
+export type Lesson = {
   id: string
   title: string
-  available: boolean
-}
+} & (
+  | { available: false }
+  | { available: true; Page: ComponentType<LessonProps> }
+)
 
 export interface Chapter {
   id: string

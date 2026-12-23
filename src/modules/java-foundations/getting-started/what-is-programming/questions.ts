@@ -1,4 +1,4 @@
-import type { Question } from "../types/curriculum"
+import type { Question } from "../../../../types/curriculum"
 
 export const programmingQuestions: Question[] = [
   {

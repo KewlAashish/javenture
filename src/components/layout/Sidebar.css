@@ -154,3 +154,14 @@
     visibility: visible;
   }
 }
+.sidebar summary { list-style: none; cursor: pointer; }
+.sidebar summary::-webkit-details-marker { display: none; }
+.module-heading { display: grid; text-align: left; padding: 12px 10px 20px; width: 100%; }
+.module-title { font-size: 20px; font-weight: 550; letter-spacing: -.04em; }
+.sidebar summary::after { content: "+"; margin-left: auto; }
+.sidebar details[open] > summary::after { content: "−"; }
+summary.module-heading::after { grid-column: 2; grid-row: 1; }
+.module-title { grid-column: 1 / -1; }
+.sidebar a { text-decoration: none; }
+.sidebar a:hover { background-color: var(--color-sidebar-hover); }
+button.module-heading:disabled { border-top: 1px solid #ffffff30; opacity: .67; margin-top: 16px; }
