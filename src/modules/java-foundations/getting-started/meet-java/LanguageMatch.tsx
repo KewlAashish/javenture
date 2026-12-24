@@ -86,7 +86,6 @@ export default function LanguageMatch() {
             {label}
             <strong>{original[i]}</strong>
             <span>Switch to {options[i]}</span>
-            <br />
             <small>{changes.includes(i) ? "Change" : "Keep"}</small>
           </label>
         ))}

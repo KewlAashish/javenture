@@ -17,6 +17,21 @@ export const questions: Question[] = [
     ]
   },
   {
+    id: "meet-java-one-app",
+    title: "One station, two actions",
+    description: "Sam finds a station in a maps app, then taps a star to save it to the app’s list of favourites. What changed?",
+    hint: "Name the job Sam wanted done before and after tapping the button.",
+    correctOptionId: "a",
+    options: [
+      { id: "a", text: "The task changed within the same app.",
+        explanation: "Finding a place and saving it for later are different tasks. The maps app contains instructions for both." },
+      { id: "b", text: "Sam switched programs to save the station.",
+        explanation: "You assumed each task needs its own app. Look at which app owns the list of favourites." },
+      { id: "c", text: "Sam continued the same task with the same station.",
+        explanation: "You tracked the place. Compare finding it on a map with adding it to a list for later." }
+    ]
+  },
+  {
     id: "meet-java-payment",
     title: "Has money moved?",
     description: 'An unpaid order has a balance of $12. What happens if the only instruction that runs is the following? System.out.println("Paid");',

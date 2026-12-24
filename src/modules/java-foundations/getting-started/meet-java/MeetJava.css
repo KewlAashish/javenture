@@ -1,4 +1,6 @@
 .meet-java .java-lab {
+  container-type: inline-size;
+  scroll-margin-top: 80px;
   margin-top: var(--space-xl);
   padding: clamp(16px, 3vw, 32px);
   background: var(--color-surface-soft);
@@ -9,9 +11,70 @@
 }
 
 .meet-java legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
   padding: 0;
   font-size: 1.4rem;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.meet-java legend + * {
+  clear: both;
+  margin-top: 0;
+}
+
+.meet-java .launch-controls,
+.meet-java .message-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-md);
+  margin-block: var(--space-md);
+}
+
+.meet-java .launch-controls label {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.meet-java .launch-controls select {
+  max-width: none;
+}
+
+@container (29rem <= width < 44rem) {
+  .meet-java .launch-controls label:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.meet-java :is(input, select, button, summary) {
+  scroll-margin-top: 88px;
+}
+
+.meet-java .message-comparison > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-sm);
+}
+
+.meet-java .message-comparison code,
+.meet-java .message-comparison p {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.meet-java .message-comparison p {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.meet-java .java-lab :is(select, input[type="text"]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .meet-java .match-cards {
@@ -22,6 +85,9 @@
 }
 
 .meet-java .match-cards label {
+  display: flex;
+  flex-direction: column;
+  position: relative;
   padding: 16px;
   background: var(--color-surface);
   border: 2px solid var(--color-border);
@@ -44,7 +110,10 @@
 }
 
 .meet-java input[type="checkbox"] {
-  float: right;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  margin: 0;
   width: 20px;
   height: 20px;
   accent-color: var(--color-primary);
@@ -54,6 +123,31 @@
   display: block;
   color: var(--color-text);
   font-size: 1.1rem;
+  line-height: 1.35;
+  margin: 6px 0;
+}
+
+.meet-java .match-cards small {
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 600;
+}
+
+@container (width < 38rem) {
+  .meet-java .match-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .meet-java .match-cards label {
+    padding: 12px 16px;
+  }
+
+  .meet-java .match-cards small {
+    position: absolute;
+    top: 14px;
+    right: 48px;
+    padding: 0;
+  }
 }
 
 .meet-java .java-lab button {
@@ -67,8 +161,12 @@
   color: var(--color-text-inverse);
 }
 
-.meet-java [role="status"]:not(:empty) {
+.meet-java .java-lab [role="status"]:not(:empty) {
   margin-top: 16px;
+}
+
+.meet-java .java-lab > p,
+.meet-java .java-lab [role="status"] > p {
   max-width: 65ch;
 }
 
@@ -96,11 +194,14 @@
 .meet-java .java-lab code {
   display: block;
   white-space: pre-wrap;
-  margin: 12px 0;
   padding: 14px;
   background: var(--color-sidebar);
   color: var(--color-text-inverse);
   border-radius: var(--radius-sm);
+}
+
+.meet-java [role="status"] > code {
+  margin: 12px 0;
 }
 
 .meet-java .java-lab,

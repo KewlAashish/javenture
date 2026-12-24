@@ -23,14 +23,24 @@ export default function JavaMessageLab() {
       <p>Try “Booking cancelled”. Predict the output and whether B7 will be free.</p>
       <button type="button" onClick={() => setShown(true)}>Reveal output</button>
       <button type="button" onClick={() => edit(initialMessage)}>Reset</button>
-      <div role="status">
+      <div className="message-result" role="status" aria-atomic="true">
         {shown && (
           <>
-            <strong>Simulated output</strong>
-            <code>{message || <em>Empty line</em>}</code>
+            <div className="message-comparison">
+              <div>
+                <strong>Printed output (simulated)</strong>
+                <code>{message.trim() ? message : (
+                  <em>{message ? "Spaces only" : "Empty line"}</em>
+                )}</code>
+              </div>
+              <div>
+                <strong>Reservation status</strong>
+                <p>Seat B7 is still reserved.</p>
+              </div>
+            </div>
             <p>
-              Seat B7 is still reserved. You controlled the printed text.
-              Freeing B7 would require another instruction to update the reservation.
+              This instruction only prints a message. Freeing B7 requires a separate
+              instruction to update the reservation.
             </p>
           </>
         )}
