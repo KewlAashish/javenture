@@ -4,16 +4,31 @@
 
 ## Start here
 
-Open Codex in the Javenture repository with the two skills present on your branch. Paste this and replace the last line.
+Open Codex in the Javenture repository with the four skills present on your branch. Paste this and replace the last line.
 
 ```text
-Use $javenture-content-quality to classify this idea against the current
+Use $javenture-curriculum-planning to classify this idea against the current
 curriculum. Find the smallest useful addition, show me where it fits,
 and explain why. Stop before editing files.
 Idea: I want learners to see why changing one String variable can leave another unchanged.
 ```
 
-A **skill** is a set of instructions Codex reads while working. The [quality skill](../.agents/skills/javenture-content-quality/SKILL.md) handles placement and teaching. The [addition skill](../.agents/skills/javenture-content-addition/SKILL.md) uses that standard to implement and verify the change. Invoke them explicitly for a predictable workflow. GitHub does not run these instructions as CI checks.
+A skill is an instruction file. [AGENTS.md](../AGENTS.md) routes ordinary requests. These instructions do not run as GitHub Actions.
+
+| Request | Responsible skill |
+| --- | --- |
+| What next, a rough idea or a learning gap | [Curriculum planning](../.agents/skills/javenture-curriculum-planning/SKILL.md) |
+| How to teach an approved outcome | [Content quality](../.agents/skills/javenture-content-quality/SKILL.md) |
+| How to build and verify it | [Content addition](../.agents/skills/javenture-content-addition/SKILL.md) |
+| Is the result ready? | [Content review](../.agents/skills/javenture-content-review/SKILL.md) |
+
+### Three ways to start
+
+- **Discovery.** “What should we teach next? Compare at least two choices. Treat disabled chapters as suggestions.”
+- **Learning gap.** “I finished the last lesson and still confuse the output with the actual state. Find where the explanation breaks down. Recommend the smallest improvement.”
+- **Specific topic.** “Teach this topic. Check its prerequisites and propose a placement before writing code.”
+
+The author proposes a table mapping each objective to a likely mistake, explanation, learner action and fresh check. Review [the rubric](../.agents/evaluations/rubric.md) before publication. A second pass by the author is self-review. For independent review open a fresh session on the same branch and ask for a read-only audit.
 
 ## Who decides how big the addition is?
 
@@ -32,19 +47,9 @@ Codex reads the module and chapter indexes, including unpublished entries. It co
 
 The [module registry](../src/modules/index.ts) gives the order. Each module lists chapters. Each chapter lists lessons. The sidebar stops at lessons. Quizzes, experiments and deeper explanations live inside them.
 
-## What a good proposal looks like
+## What a good proposal contains
 
-Suppose you ask, “Can we show why two Java Strings that look the same sometimes fail a comparison?”
-
-- **Placement** — Java Foundations → Working with Strings → Comparing strings. Check the live chapter for an existing equivalent first.
-- **Scope** — One lesson if equality is new. If already covered, add a debugging activity there.
-- **Outcome** — Given two distinct String objects containing the same text, predict both comparisons and explain which one checks text.
-- **Prerequisites** — Values, references and basic String creation. If object identity is unfamiliar, introduce it visually before asking about it.
-- **Activity** — Show two labels pointing to one object. Switch to separate objects with identical text. Ask the learner to predict what changes for `==` and `.equals()`.
-- **Evidence** — Diagnose a username comparison that succeeds with a shared literal but fails for equivalent text read from input.
-- **Decision** — Approve the proposed lesson, narrow it to an exercise, or keep it as a plan?
-
-This is a sample proposal. The current repository determines the actual next lesson.
+Ask for the target path, evidence from published lessons, the best alternative, why this scope fits, missing prerequisites and the coverage table. A request to plan alone ends with a recommendation.
 
 ## The two decisions you control
 
@@ -58,7 +63,7 @@ Approval to build does not grant approval to publish. A local commit saves a sna
 ### I have no topic in mind
 
 ```text
-Use $javenture-content-quality. Inspect the actual curriculum, including
+Use $javenture-curriculum-planning. Inspect the actual curriculum, including
 disabled entries. Recommend the next addition a complete beginner is
 ready for. Explain what they already know, what they should learn next
 and one interaction that proves it. Proposal only.
@@ -67,7 +72,7 @@ and one interaction that proves it. Proposal only.
 ### I have a rough idea
 
 ```text
-Use $javenture-content-quality. My idea is to let learners control two
+Use $javenture-curriculum-planning. My idea is to let learners control two
 threads booking the last cinema seat. Decide whether this belongs in
 an existing lesson, a new lesson, a chapter or a module. Check for
 duplicates and missing prerequisites. Show your recommendation first.
@@ -76,7 +81,7 @@ duplicates and missing prerequisites. Show your recommendation first.
 ### I want to improve something that already exists
 
 ```text
-Use $javenture-content-quality to review What is programming? as a
+Use $javenture-content-review to review What is programming? as a
 first-time learner. Find the most confusing moment and propose one
 small change. Keep the current design. Do not edit yet.
 ```
@@ -84,7 +89,7 @@ small change. Keep the current design. Do not edit yet.
 ### I want to plan a larger topic
 
 ```text
-Use $javenture-content-quality to plan collections and generics.
+Use $javenture-curriculum-planning to plan collections and generics.
 Check whether a suitable module already exists. Propose a chapter
 sequence, prerequisite map, practical outcome and final investigation.
 Describe the first publishable lesson. Outline only.
@@ -100,6 +105,15 @@ Keep changes local until I review them.
 ```
 
 In a new chat, paste the approved proposal in place of “above”. Include the target branch if work has already started.
+
+### I want a second opinion
+
+```text
+Use $javenture-content-review on the current branch. Derive what
+a beginner should learn before reading the author's notes. Test the
+claims and interactions, apply the rubric and report blockers with
+reproduction steps. Review only. Do not edit or publish.
+```
 
 ### I reviewed the implementation
 

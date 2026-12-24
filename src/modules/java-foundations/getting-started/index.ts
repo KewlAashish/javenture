@@ -16,7 +16,8 @@ export const gettingStarted: Chapter = {
     {
       id: "meet-java",
       title: "Meet Java",
-      available: false
+      available: true,
+      Page: lazy(() => import("./meet-java/MeetJava"))
     },
     {
       id: "first-java-program",
