@@ -57,3 +57,29 @@
 .start-lab [role="status"]:not(:empty) {
   margin-bottom: 18px;
 }
+
+.first-program .source-row {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 1ch;
+}
+
+.first-program .source-row > span:first-child {
+  color: #b3cebf;
+  user-select: none;
+}
+
+.first-program .question-card {
+  overflow-wrap: anywhere;
+}
+
+.first-program .start-lab > strong + p,
+.first-program .start-lab > p + strong {
+  display: block;
+  margin-top: 12px;
+}
+
+.first-program .start-lab button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
