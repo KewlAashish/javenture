@@ -22,6 +22,10 @@ function App() {
   }, [])
 
   const active = hash ? pages.find(page => page.path === hash) : pages[0]
+  useEffect(() => {
+    document.title = (active?.lesson.title ?? "Lesson unavailable") + " | Javenture"
+  }, [active])
+
   if (!active) return <p>Lesson unavailable. <a href="./">Open the course</a></p>
   const Page = active.lesson.Page
 

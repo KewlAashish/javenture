@@ -1,3 +1,4 @@
+import { pathFor } from "../../../index"
 import type { LessonProps } from "../../../../types/curriculum"
 import LessonHeader from "../../../../components/layout/LessonHeader"
 
@@ -543,26 +544,13 @@ function WhatIsProgramming(props: LessonProps) {
         </section>
 
         <footer className="lesson-ending">
-          <span>Coming next · Lesson 1.2</span>
+          <span>Next lesson 1.2</span>
 
-          <h2>Meet Java.</h2>
-
-          <p>
-            Discover why Java exists, what makes it
-            interesting and where it fits into the
-            world of software engineering.
-          </p>
-
-          <button
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-              })
-            }
-          >
-            Back to the beginning ↑
-          </button>
+          <h2>Meet Java</h2>
+          <p>Can the language you use to book a cinema seat also power a calculator?</p>
+          <a href={pathFor("java-foundations", "getting-started", "meet-java")}>
+            Continue to Meet Java
+          </a>
         </footer>
 
       </div>
