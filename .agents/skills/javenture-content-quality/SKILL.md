@@ -1,0 +1,93 @@
+---
+name: javenture-content-quality
+description: Plan, write, critique or revise Javenture Java lessons, chapters, modules, quizzes, simulations and debugging investigations. Use for curriculum sequencing, learner explanations, assessment design and editorial review. For repository implementation also follow javenture-content-addition.
+---
+
+# Javenture content quality
+
+Teach someone who can reason but may never have written code. Give experienced developers optional depth. The test of a lesson is whether a learner can explain and predict a **new** case without the answer in front of them.
+
+## Start from the repository
+
+Read `src/modules/index.ts`, the target module and chapter indexes, and the nearest published lessons. Inspect the preceding takeaway and following title. Use the robot lesson at `src/modules/java-foundations/getting-started/what-is-programming/` as a reference for learner agency and feedback. Vary the activity with the concept.
+
+For “what next?”, follow the registered order. Find the first unpublished lesson whose prerequisites are taught. If a prerequisite is missing, teach the minimum bridge first or propose moving the dependent exercise. Respect explicit topic requests. Do not silently turn an outline into a published lesson.
+
+Before drafting, write this brief in working notes or the requested plan. No extra file is necessary.
+
+- **Starting point** — What can the learner already do? Which new words need explaining?
+- **Outcome** — “Given ___, the learner can ___ because ___.” Choose an observable verb such as trace, explain, diagnose, compare or repair.
+- **Likely mistake** — What plausible wrong prediction would a thoughtful beginner make?
+- **Experiment** — Which one change will separate that prediction from reality?
+- **Evidence** — What unfamiliar example will show understanding? What will the next lesson build on?
+
+## Choose the right scope
+
+| Unit | Design decision | Evidence of completion |
+| --- | --- | --- |
+| Module | Choose one practical capability. Sequence chapters by dependency and map them to a capstone. | The learner integrates several chapters in a realistic task with acceptance cases and a walkthrough. |
+| Chapter | Ask one organizing question. Move from a worked example to guided practice and then independent work. | A small project or investigation makes the newest idea necessary and reuses earlier skills. |
+| Lesson | Teach one main mental model. Keep the core path short enough for one sitting. Split independent outcomes. | The learner predicts, observes, explains and transfers the idea. |
+| Activity | Tie one decision to one misconception. | Feedback explains what changed and gives a useful next move. |
+
+A project can be a sequence of choices, code reviews or a local Java exercise. Keep the website free and static. The sidebar stops at lessons. Put quizzes, practice and optional depth inside the learning experience. A chapter investigation or module capstone can be its own lesson.
+
+## Compose the lesson
+
+1. **Start with a concrete situation.** Show a puzzling result, a broken feature or a small task. State what success looks like. Let a learner try something early.
+2. **Build intuition.** Use familiar language, then introduce the technical name. Explain where an analogy stops working. Give a small input and the expected result. Define unfamiliar terms before relying on them.
+3. **Show the mechanism.** Work through one example. Highlight the instruction, the state before it and the state after it. Distinguish source, output and explanation. For incomplete Java snippets say where they belong.
+4. **Give control back.** Ask for a prediction, let the learner change one thing, then explain what happened. Include a recoverable mistake. Let them retry without reading the solution.
+5. **Check transfer.** Change the input, situation or failure mode. Ask for reasoning. Avoid repeating a worked example with only the variable names changed.
+6. **Close the loop.** Give a short takeaway the learner can apply tomorrow. Connect to the next registered lesson without promising unavailable functionality. Put advanced internals in optional deep dives.
+
+Use short paragraphs, descriptive headings, plain English and precise verbs. Prefer “Which line moves the robot into the wall?” over “Let’s explore the fascinating world of debugging.” Remove empty praise, decorative jargon and unexplained acronyms. A beginner should be able to skip all optional material and still solve every core question.
+
+## Design interactions that teach
+
+Choose the smallest interaction that exposes the concept.
+
+| Concept | Learner action | What they should see |
+| --- | --- | --- |
+| Sequence | Swap a turn and a move, then step | The same commands lead to different coordinates. |
+| String references | Predict the effect of reassignment | Only the reassigned reference moves. The old text remains reachable through the alias. |
+| Boundaries | Try values just below, at and above a cutoff | The exact comparison and resulting branch light up together. |
+| Concurrency | Choose which thread reads or writes next | A specific interleaving loses an update. A replay shows the same trace. |
+| Multi-file debugging | Follow a request from a log to a caller and implementation | The explanation names the evidence, root cause, smallest fix and regression case. |
+
+For each activity specify the initial state, allowed actions, expected transitions, failure states, reset behavior and accessible text equivalent. Keep the goal and controls visible together. For timed demonstrations provide pause or step and replay. Avoid relying on movement, hover or color alone. Make the simulator easy to find from the introduction.
+
+**Robot benchmark.** Start facing north. Ask whether turning right before moving changes the destination. Allow both sequences. On a blocked move, leave the robot at the last valid cell, identify the offending instruction and invite one edit. Reset keeps instructions. Clear removes them. A revealed solution is an optional escape hatch. Apply this level of specificity to future labs.
+
+## Write diagnostic questions
+
+- First solve the prompt independently. Record the decisive fact and the expected result. State assumptions such as starting state, Java version, imports, locale or input when they affect the answer.
+- Give each wrong option a distinct reason to exist. Use actual mistakes such as off-by-one indexing, confusing identity with equality, or conflating compilation with execution. Keep options parallel and independently plausible.
+- The current card accepts one correct option. Exactly one must be defensible. Avoid “all of the above”, trivia, hidden prerequisites and accidental clues from wording or length.
+- A hint points to evidence or an operation. It should preserve the decision. Feedback for each option explains the consequence and a next step. Explain the correct choice through the rule that generalizes.
+- Cover recognition, prediction and transfer where appropriate. Stop when each objective and likely misconception has evidence. Avoid quotas and redundant questions.
+- For investigations, present observations before the diagnosis. Ask separately about cause, repair and prevention. Check that the evidence rules out competing answers.
+
+### Worked example for the next lesson
+
+At the time of writing, `meet-java` follows the robot. Recheck the index before using this example. A suitable outcome is distinguishing a language from an application written in it. Save compiler internals for the later execution lesson.
+
+Give the learner three tiles — “Java”, “booking application” and “reserve a seat”. Ask them to match language, program and task. Let them swap the application for a music player. Which tile can stay the same? Explain that the same language can express different programs.
+
+**Transfer question.** A team writes a ticket kiosk and a weather app in Java. Which fact follows?
+
+| Choice | Feedback |
+| --- | --- |
+| A. Both apps perform the same task. | A kiosk sells tickets and a weather app reports forecasts. Compare their goals. |
+| B. Both use the same programming language. | Correct. Java gives both teams a way to express instructions. Their goals can differ. |
+| C. Both must run on the same device. | The scenario names the language but tells us nothing about the devices. |
+
+Hint — Separate what the team used to write the instructions from what those instructions accomplish.
+
+## Review before calling content ready
+
+Read once as a beginner, once as a Java engineer. For each outcome point to the explanation, interaction and independent evidence. Verify runnable Java and expected outputs against the intended JDK when available. Verify intentional failures at the right stage. Clearly label simulations, excerpts and version-dependent behavior. If a check cannot run, report the gap.
+
+Block publication for a wrong answer, ambiguous key, untaught required concept, misleading simulation, unreachable activity or inaccessible essential feedback. Revise concrete issues before finishing. For a review-only request, return findings in learner-impact order with file, example and suggested fix. If there are no blockers, say what you checked and what remains unverified.
+
+For implementation follow [the companion workflow](../javenture-content-addition/SKILL.md). When the teaching standard changes, update this file in the same PR.
