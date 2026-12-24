@@ -1,6 +1,6 @@
 ---
 name: javenture-content-quality
-description: Plan, write, critique or revise Javenture Java lessons, chapters, modules, quizzes, simulations and debugging investigations. Use for curriculum sequencing, learner explanations, assessment design and editorial review. For repository implementation also follow javenture-content-addition.
+description: Plan, write, critique or revise Javenture Java lessons, chapters, modules, quizzes, simulations and debugging investigations. Use for learner explanations, experience design and assessment writing. Route placement to curriculum planning and audits to content review. For repository implementation also follow javenture-content-addition.
 ---
 
 # Javenture content quality
@@ -11,7 +11,7 @@ Teach someone who can reason but may never have written code. Give experienced d
 
 Read `src/modules/index.ts`, the target module and chapter indexes, and the nearest published lessons. Inspect the preceding takeaway and following title. Use the robot lesson at `src/modules/java-foundations/getting-started/what-is-programming/` as a reference for learner agency and feedback. Vary the activity with the concept.
 
-For “what next?”, follow the registered order. Find the first unpublished lesson whose prerequisites are taught. If a prerequisite is missing, teach the minimum bridge first or propose moving the dependent exercise. Respect explicit topic requests. Do not silently turn an outline into a published lesson.
+Use [curriculum planning](../javenture-curriculum-planning/SKILL.md) for unresolved placement, rough ideas, gaps or next steps. Respect approved scope. Unpublished entries are tentative.
 
 Before drafting, write this brief in working notes or the requested plan. No extra file is necessary.
 
@@ -74,21 +74,29 @@ For each activity specify the initial state, allowed actions, expected transitio
 - Cover recognition, prediction and transfer where appropriate. Stop when each objective and likely misconception has evidence. Avoid quotas and redundant questions.
 - For investigations, present observations before the diagnosis. Ask separately about cause, repair and prevention. Check that the evidence rules out competing answers.
 
-### Worked example for the next lesson
+## Design from the misconception
 
-At the time of writing, `meet-java` follows the robot. Recheck the index before using this example. A suitable outcome is distinguishing a language from an application written in it. Save compiler internals for the later execution lesson.
+Start from the learner error before reading examples. Compare two candidate teaching approaches for a new concept. State what the chosen action makes observable and why the simpler alternative would be weaker. For a minor correction skip the comparison. Reuse components and sound principles. Do not copy a reference lesson’s plot, question and interaction as a package.
 
-Give the learner three tiles — “Java”, “booking application” and “reserve a seat”. Ask them to match language, program and task. Let them swap the application for a music player. Which tile can stay the same? Explain that the same language can express different programs.
+Build a short coverage table in the proposal and refresh it during review. Use one row per core outcome.
 
-**Transfer question.** A team writes a ticket kiosk and a weather app in Java. Which fact follows?
+| Observable outcome | Prerequisite | Likely mistake | Where explained | Learner action and feedback | Independent transfer check |
+| --- | --- | --- | --- | --- | --- |
+| Fill from the actual task | Already taught or introduced here | Plausible wrong model | Specific passage | Action and consequence | Fresh case with expected reasoning |
 
-| Choice | Feedback |
-| --- | --- |
-| A. Both apps perform the same task. | A kiosk sells tickets and a weather app reports forecasts. Compare their goals. |
-| B. Both use the same programming language. | Correct. Java gives both teams a way to express instructions. Their goals can differ. |
-| C. Both must run on the same device. | The scenario names the language but tells us nothing about the devices. |
+Every core outcome needs evidence. One well-designed exercise can cover multiple outcomes. Optional material must be skippable. A question repeating the worked example is insufficient.
 
-Hint — Separate what the team used to write the instructions from what those instructions accomplish.
+### Interaction levels
+
+- L0 Read or observe.
+- L1 Recognize a concept.
+- L2 Predict a result before revealing it.
+- L3 Manipulate a variable and see its consequence.
+- L4 Experiment with alternatives, failures and recovery.
+- L5 Diagnose an unfamiliar system from evidence.
+- L6 Construct and test an original solution.
+
+Choose the level that exposes the relevant mechanism. Include active reasoning in every lesson. Favor manipulation for observable behavior, investigation for chapter challenges and integrated creation for capstones when feasible. Never inflate complexity to chase a level. Describe the learning value and the recovery path.
 
 ## Review before calling content ready
 
@@ -96,4 +104,4 @@ Read once as a beginner, once as a Java engineer. For each outcome point to the 
 
 Block publication for a wrong answer, ambiguous key, untaught required concept, misleading simulation, unreachable activity or inaccessible essential feedback. Revise concrete issues before finishing. For a review-only request, return findings in learner-impact order with file, example and suggested fix. If there are no blockers, say what you checked and what remains unverified.
 
-For implementation follow [the companion workflow](../javenture-content-addition/SKILL.md). When the teaching standard changes, update this file in the same PR.
+For the final audit use [content review](../javenture-content-review/SKILL.md). For implementation follow [the companion workflow](../javenture-content-addition/SKILL.md). When the teaching standard changes, update this file in the same PR.
