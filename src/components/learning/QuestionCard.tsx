@@ -9,6 +9,8 @@ interface QuestionCardProps {
   number: number
 }
 
+const optionLetter = (index: number) => String.fromCharCode(65 + index)
+
 function QuestionCard({
   question,
   number
@@ -45,7 +47,7 @@ function QuestionCard({
       </p>
 
       <div className="question-options">
-        {question.options.map((option) => {
+        {question.options.map((option, index) => {
           const isSelected =
             option.id === selectedOptionId
 
@@ -69,7 +71,7 @@ function QuestionCard({
               }
             >
               <span className="option-letter">
-                {option.id.toUpperCase()}
+                {optionLetter(index)}
               </span>
 
               <span>{option.text}</span>
@@ -136,20 +138,16 @@ function QuestionCard({
             Understand the other options
           </summary>
 
-          {question.options
-            .filter(
-              (option) =>
-                option.id !== question.correctOptionId
-            )
-            .map((option) => (
-              <p key={option.id}>
-                <strong>
-                  {option.id.toUpperCase()}.{" "}
-                </strong>
+          {question.options.map((option, index) => {
+            if (option.id === question.correctOptionId) return null
 
+            return (
+              <p key={option.id}>
+                <strong>{optionLetter(index)}.{" "}</strong>
                 {option.explanation}
               </p>
-            ))}
+            )
+          })}
         </details>
       )}
     </article>
