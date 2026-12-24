@@ -13,11 +13,11 @@ For each row cite an observable example and any deduction. Award full points whe
 | Dimension | Points | Evidence for full credit |
 | --- | ---: | --- |
 | Java correctness | 20 | Examples, keys and simulated results agree with the applicable Java behavior, including stated edge cases. |
-| Beginner accessibility | 15 | No unexplained prerequisites. A learner can solve core exercises without optional material. |
-| Outcome coverage | 15 | Each core promise maps to instruction, learner action and a new test of understanding. |
+| Beginner accessibility | 15 | Required terms, symbols and actions are taught or recalled in time. A learner can follow the first example and solve the core exercises with optional panels closed. |
+| Outcome coverage | 15 | Each core promise maps to a concrete need, a worked mechanism, a learner action with an observable consequence and an unfamiliar decision that requires the same reasoning. |
 | Interaction | 15 | Learner choices show cause and effect. Failure, correction and replay work. Complexity suits the concept. |
 | Assessment | 10 | One defensible answer per single-select item, diagnostic alternatives, specific feedback and useful hints. |
-| Progression | 10 | Builds on actual previous material, respects boundaries and connects to the next topic. |
+| Progression | 10 | Builds on prior tasks and connects to the next topic. A relevant practical question gives the idea purpose. Simplifications have clear limits, and deeper engineering details remain optional until their prerequisites are taught. |
 | Originality and curiosity | 5 | A concept-specific experiment or question invites discovery beyond a copied example. |
 | Visual usability and accessibility | 5 | Browser evidence of readability, keyboard and focus, non-color feedback, mobile layout and motion preferences. |
 | Maintainability | 5 | Typed local content, shared components, stable routes and successful applicable checks. |

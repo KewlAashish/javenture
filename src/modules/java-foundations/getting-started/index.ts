@@ -28,7 +28,8 @@ export const gettingStarted: Chapter = {
     {
       id: "java-execution",
       title: "How Java executes",
-      available: false
+      available: true,
+      Page: lazy(() => import("./java-execution/JavaExecution"))
     },
     {
       id: "jdk-jre-jvm",

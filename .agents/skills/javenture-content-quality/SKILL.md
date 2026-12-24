@@ -5,7 +5,15 @@ description: Plan, write, critique or revise Javenture Java lessons, chapters, m
 
 # Javenture content quality
 
-Teach someone who can reason but may never have written code. Give experienced developers optional depth. The test of a lesson is whether a learner can explain and predict a **new** case without the answer in front of them.
+Write an interactive textbook for people growing into Java backend engineers. The test of a lesson is whether a learner can explain and predict a **new** case without the answer in front of them.
+
+## Know who is reading
+
+- **First program.** Assume curiosity and reasoning ability. In Foundations a reader may never have used a terminal, edited a file or seen a compiler. Describe the action, where to take it and what they can observe. Treat punctuation, filenames, commands and tool output as things a person must learn to read.
+- **Experienced programmer, new to Java.** Anticipate a reasonable habit carried over from another language or editor. When that habit changes the prediction, show the difference with the same small task. Name the implementation and settings when behavior depends on them.
+- **Practising backend engineer.** Give the reader a reason to care about the mechanism. Choose a concrete decision, failure or trade-off they could encounter while building or operating software. Explain what evidence would change their diagnosis. Keep specialist details optional until the course teaches their prerequisites.
+
+Use one coherent story. A beginner should understand the central explanation with every optional panel closed. An experienced reader should be able to go directly to a meaningful experiment or engineering question. In later chapters build on demonstrated earlier work and briefly recall the idea that matters. Never infer the audience's knowledge from the project owner's expertise.
 
 ## Start from the repository
 
@@ -15,7 +23,8 @@ Use [curriculum planning](../javenture-curriculum-planning/SKILL.md) for unresol
 
 Before drafting, write this brief in working notes or the requested plan. No extra file is necessary.
 
-- **Starting point** — What can the learner already do? Which new words need explaining?
+- **Starting point** - Which earlier task prepares the reader? What might a first-time programmer ask here? What might an experienced programmer assume incorrectly?
+- **Prerequisites** - Walk the first example line by line, including symbols, controls and output. For each unfamiliar item, point to earlier instruction, explain it at first use, or give a plain-language role now and name where the details return. Teach every fact needed to make a core decision before asking for it. A prediction used to introduce a mystery can come first if the learner can investigate and retry.
 - **Outcome** — “Given ___, the learner can ___ because ___.” Choose an observable verb such as trace, explain, diagnose, compare or repair.
 - **Likely mistake** — What plausible wrong prediction would a thoughtful beginner make?
 - **Experiment** — Which one change will separate that prediction from reality?
@@ -48,6 +57,20 @@ A project can be a sequence of choices, code reviews or a local Java exercise. K
 6. **Close the loop.** Give a short takeaway the learner can apply tomorrow. Connect to the next registered lesson without promising unavailable functionality. Put advanced internals in optional deep dives.
 
 Use short paragraphs, descriptive headings, plain English and precise verbs. Prefer “Which line moves the robot into the wall?” over “Let’s explore the fascinating world of debugging.” Remove empty praise, decorative jargon and unexplained acronyms. A beginner should be able to skip all optional material and still solve every core question.
+
+## Explain why the rule matters
+
+For each central idea, work through the questions below in your notes. Weave the useful answers into the lesson. Avoid a fixed list of headings or a quota of comparisons.
+
+1. **Need.** What are we trying to do? Where would the obvious approach fail or become awkward?
+2. **Mechanism.** What does this construct do? Who or what acts on it, what changes and what stays the same? Follow a small example far enough to explain the result.
+3. **Experiment.** Change or remove one thing. What would the learner predict? Show the first observable difference, why it follows and how to recover. If the change makes no difference, explain why that is informative.
+4. **Design choice.** Could another design solve the same problem? What would it gain or cost? Distinguish a Java rule from a convention, a tool default and an implementation detail. Explain a practical benefit without inventing historical intent or claiming the choice was inevitable.
+5. **Limits and transfer.** Under what assumptions does the explanation hold? Where would it mislead? Give the learner fresh evidence and a decision that requires using the mechanism. Move specialist caveats into optional material unless they change a core answer.
+
+For example, a definition of a statement terminator leaves open whether moving code to a new line also ends the statement. Rearrange the whitespace while keeping the punctuation, then remove only the terminator. Let the reader compare what the compiler accepts and what the program prints. Use the same reasoning pattern with a fresh example appropriate to each topic.
+
+Before adding detail, identify the question it resolves. Prefer a short worked contrast over another paragraph of terminology. If an explanation depends on several future ideas, give the smallest accurate model now, state its boundary and defer the rest to the relevant lesson.
 
 ## Design interactions that teach
 

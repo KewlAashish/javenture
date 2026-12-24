@@ -36,5 +36,29 @@ export const questions: Question[] = [
       { id: "indent", text: "Remove the indentation from the last statement.", explanation: "Spaces at the start of a statement help people read it. Its position in the sequence stays the same." },
       { id: "move", text: "Move the last statement just above the first inside main.", explanation: "Aashish now prints first. Moving a single statement preserves the order of Mumbai and India." }
     ]
+  },
+  {
+    id: "receipt",
+    title: "A receipt that needs punctuation",
+    description: 'A receipt must show Total followed by a semicolon on the same output line. Inside main you wrote System.out.println("Total;") with no punctuation after the closing parenthesis. Which edit makes it work?',
+    hint: "Separate the characters you want the customer to see from the characters the compiler needs.",
+    correctOptionId: "add",
+    options: [
+      { id: "move", text: "Move the semicolon from inside the quotes to after the closing parenthesis.", explanation: "The statement now compiles, but the text contains only Total. Keep the punctuation needed on the receipt inside the quotes." },
+      { id: "newline", text: "Keep the text and insert a line break after the closing parenthesis.", explanation: "A new source line changes the layout. The compiler still expects a semicolon after the call." },
+      { id: "add", text: "Keep the text and add another semicolon after the closing parenthesis.", explanation: 'System.out.println("Total;"); uses the first semicolon as printed text and the second to end the statement.' }
+    ]
+  },
+  {
+    id: "launch-name",
+    title: "A report that compiles but never starts",
+    description: "A Java 17 program has one class named Report in Report.java. Its only method is public static void report(String[] args). Compilation succeeds. Launching Report says the main method is missing. Which single change fixes the cause after recompiling?",
+    hint: "The launcher has already found Report. What does it look for inside that class?",
+    correctOptionId: "entry",
+    options: [
+      { id: "entry", text: "Rename the method from report to main.", explanation: "The class name selects Report. The launcher then needs the entry method named main with the required form." },
+      { id: "class", text: "Rename the class and file to Main and Main.java.", explanation: "Even if you launch Main, the method is still called report. The class itself can keep its original name." },
+      { id: "args", text: "Rename the collection of startup words from args to main.", explanation: "That changes a name inside the parentheses. Look immediately before the opening parenthesis for the method name." }
+    ]
   }
 ]
