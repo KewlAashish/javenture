@@ -48,6 +48,30 @@ export const questions: Question[] = [
       { id: "upgrade", text: "Launch with a Linux x64 Java 17 runtime.", explanation: "The runtime can start on this host and read the required class format. The application may still have other requirements." },
       { id: "other", text: "Launch with a Windows x64 Java 17 runtime.", explanation: "The version matches, but that runtime is built for another operating system. Use a Linux build." }
     ]
+  },
+  {
+    id: "restart",
+    title: "A fresh start after a busy morning",
+    description: "HotSpot compiled a shipping method to native code during a busy morning. The program exits. You start a fresh JVM on the same machine with the same class file. What can the new JVM reuse from that file?",
+    hint: "Where did javac write its work? Where did the running JVM put its own work?",
+    correctOptionId: "bytecode",
+    options: [
+      { id: "native", text: "Native code from the morning’s JIT compilation", explanation: "The JIT kept its generated code in the old JVM’s memory. It never wrote it into the class file." },
+      { id: "bytecode", text: "Bytecode produced by javac", explanation: "The class file still holds the portable instructions. The new JVM can interpret them and compile selected parts again." },
+      { id: "counts", text: "The number of calls observed that morning", explanation: "The running JVM gathered those observations. They were never part of the class file produced before launch." }
+    ]
+  },
+  {
+    id: "single-command",
+    title: "What did the terminal hide?",
+    description: "A teammate runs a Python script directly with CPython 3.11. It prints a boarding pass. No extra file appears beside the script. Which part of that run does the same kind of work as javac?",
+    hint: "Follow the source until it becomes instructions for a virtual machine.",
+    correctOptionId: "translate",
+    options: [
+      { id: "translate", text: "Translating Python source into Python bytecode", explanation: "Both compilers translate source into bytecode for their own machines. That work can happen in memory within a single command." },
+      { id: "interpret", text: "Carrying out the Python bytecode", explanation: "That is the execution step. Compare it with the JVM carrying out JVM bytecode." },
+      { id: "print", text: "Sending the boarding pass to the terminal", explanation: "Printing is an effect of running the program. Compiling the Java sign alone did not display Open." }
+    ]
   }
 ]
 

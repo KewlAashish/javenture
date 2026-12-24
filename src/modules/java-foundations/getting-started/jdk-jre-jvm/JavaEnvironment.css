@@ -1,0 +1,90 @@
+.java-kit .lesson-content {
+  overflow-wrap: anywhere;
+}
+
+.java-kit code,
+.java-kit pre {
+  font-family: var(--font-code);
+}
+
+.java-kit .lesson-section > pre,
+.kit-shelf pre {
+  margin-block: 20px;
+  padding: clamp(14px, 3vw, 24px);
+  border-radius: var(--radius-md);
+  color: var(--color-text-inverse);
+  background: var(--color-sidebar);
+  white-space: pre-wrap;
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.7;
+}
+
+.kit-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+
+.kit-pair > div,
+.kit-shelf,
+.kit-stack,
+.kit-stack div {
+  border: 1px solid var(--color-border);
+  padding: clamp(16px, 2.5vw, 26px);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+}
+
+.kit-pair strong,
+.kit-stack strong {
+  color: var(--color-primary-dark);
+  font-size: 1.1rem;
+}
+
+.kit-pair p,
+.kit-shelf p,
+.kit-stack p {
+  margin-top: 8px;
+  max-width: 75ch;
+}
+
+.kit-stack,
+.kit-shelf {
+  margin-block: 26px;
+}
+
+.kit-stack div {
+  background: var(--color-surface);
+  margin-top: 16px;
+}
+
+.kit-stack div div {
+  background: var(--color-sidebar);
+}
+
+.kit-stack div div strong {
+  color: var(--color-text-inverse);
+}
+
+.kit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.kit-tools button {
+  min-height: 44px;
+  padding: 9px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+
+.kit-tools button[aria-pressed="true"] {
+  color: var(--color-text-inverse);
+  background: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

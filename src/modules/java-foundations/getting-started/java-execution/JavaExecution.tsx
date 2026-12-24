@@ -1,7 +1,10 @@
+import { pathFor } from "../../../index"
 import type { LessonProps } from "../../../../types/curriculum"
 import LessonHeader from "../../../../components/layout/LessonHeader"
 import QuestionCard from "../../../../components/learning/QuestionCard"
 import DeepDive from "../../../../components/learning/DeepDive"
+import JitLab from "./JitLab"
+import Toolchains from "./Toolchains"
 import Journey from "./Journey"
 import BuildLab from "./BuildLab"
 import Bytecode from "./Bytecode"
@@ -15,7 +18,7 @@ export default function JavaExecution(props: LessonProps) {
       <LessonHeader {...props}
         introduction="You saved Open. The shop sign still says Closed."
         description="Follow one line from the editor to the processor, then investigate a server that keeps running an old release."
-        duration={24}
+        duration={35}
       />
       <div className="lesson-content">
         <section className="lesson-section">
@@ -82,19 +85,6 @@ export default function JavaExecution(props: LessonProps) {
           <p>A <strong>runtime</strong> supplies the JVM and supporting software, including the standard library
             that provides <code>System.out</code>. Without a compatible implementation, a class file by itself
             is just data to a typical processor.</p>
-          <div className="deep-dive-list">
-            <DeepDive title="Would a different language make a different trade-off?">
-              <p>Consider shipping the sign to a small kiosk. A typical C build with GCC produces a native
-                executable before delivery. You can avoid installing a JVM, but you must target the kiosk’s
-                platform and provide any libraries it needs.</p>
-              <p>In a typical CPython run, Python source is compiled to bytecode and an interpreter carries it out.
-                One command hides that translation. CPython bytecode is specific to its implementation and can
-                change between releases.</p>
-              <p>HotSpot, a common JVM implementation, can interpret bytecode and compile frequently used parts to native
-                code while the application runs. These are choices made by particular tools. Java can also be
-                built ahead of time into a native executable with other tools.</p>
-            </DeepDive>
-          </div>
         </section>
 
         <section className="lesson-section">
@@ -144,22 +134,13 @@ export default function JavaExecution(props: LessonProps) {
           <Bytecode />
           <p>The return instruction comes from reaching the end of this method. A brace elsewhere need
             not generate an instruction. The exact listing can vary with the compiler.</p>
-          <div className="deep-dive-list">
-            <DeepDive title="Does the processor read each bytecode instruction?">
-              <p>In HotSpot, an interpreter can read a bytecode instruction and perform its operation
-                using native instructions. The processor runs the interpreter’s own machine code.</p>
-              <p>For frequently used code, a just-in-time (JIT) compiler can generate native code for
-                the running computer. The processor can then run that code directly. Compiling costs time
-                and memory. A one-shot sign may finish before that investment pays off, while a server
-                handling repeated requests can benefit after warming up.</p>
-              <p>Both paths can be active in one program. The bytecode listing describes what the program
-                must do. It cannot tell you which parts were optimized on a particular run.</p>
-            </DeepDive>
-          </div>
         </section>
 
+        <JitLab />
+        <Toolchains />
+
         <section className="lesson-section">
-          <span className="section-label">05 · Change the computer</span>
+          <span className="section-label">07 · Change the computer</span>
           <h2>Will the same file work on the shop’s kiosk?</h2>
           <p>Make two checks. First, the runtime itself must run on the operating system and processor.
             Second, that runtime must understand the class file format. A standard Java 17 build of this
@@ -178,7 +159,7 @@ export default function JavaExecution(props: LessonProps) {
         </section>
 
         <section className="lesson-section">
-          <span className="section-label">06 · Release investigation</span>
+          <span className="section-label">08 · Release investigation</span>
           <h2>The price that survived a restart</h2>
           <p>A shop runs a small program on a server, a computer doing work for other computers. A running copy of the program is called a process.
             The price should drop from 100 to 90. The build passed. The server restarted. Customers still see 100.</p>
@@ -199,17 +180,21 @@ export default function JavaExecution(props: LessonProps) {
           ))}
         </section>
         <section className="lesson-section">
-          <h2>Three questions for the next strange result</h2>
+          <h2>Questions for the next strange result</h2>
           <ul className="takeaways">
             <li>Which source file did I save?</li>
             <li>Which class file did the last successful build produce?</li>
             <li>Which class file did this launch actually load?</li>
+            <li>What happened only in memory while this program ran?</li>
           </ul>
         </section>
         <footer className="lesson-ending">
-          <span>Coming next · Lesson 1.5</span>
+          <span>Next lesson 1.5</span>
           <h2>JDK, JRE and JVM</h2>
           <p>The developer compiled the program. The kiosk only ran it. Which tools does each computer need?</p>
+          <a href={pathFor("java-foundations", "getting-started", "jdk-jre-jvm")}>
+            Continue to JDK, JRE and JVM
+          </a>
         </footer>
       </div>
     </article>

@@ -144,3 +144,52 @@
     margin-bottom: 12px;
   }
 }
+
+.java-execution .jit-lab label {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  max-width: 36rem;
+}
+
+.java-execution .jit-lab label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.java-execution .jit-lab input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.java-execution .jit-lab input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.java-execution .jit-track {
+  background: var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.java-execution .jit-track span {
+  display: block;
+  height: 12px;
+  background: var(--color-primary);
+}
+
+.java-execution .exec-tool pre {
+  padding: 12px;
+  margin: 8px 0;
+  color: var(--color-text-inverse);
+  background: var(--color-sidebar);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
