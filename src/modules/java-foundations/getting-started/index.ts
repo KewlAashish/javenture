@@ -22,7 +22,8 @@ export const gettingStarted: Chapter = {
     {
       id: "first-java-program",
       title: "Your first Java program",
-      available: false
+      available: true,
+      Page: lazy(() => import("./first-java-program/FirstJavaProgram"))
     },
     {
       id: "java-execution",

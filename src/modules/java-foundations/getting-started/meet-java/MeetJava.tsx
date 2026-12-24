@@ -1,3 +1,4 @@
+import { pathFor } from "../../../index"
 import type { LessonProps } from "../../../../types/curriculum"
 import LessonHeader from "../../../../components/layout/LessonHeader"
 import QuestionCard from "../../../../components/learning/QuestionCard"
@@ -117,9 +118,12 @@ export default function MeetJava(props: LessonProps) {
           </ul>
         </section>
         <footer className="lesson-ending">
-          <span>Coming next · Lesson 1.3</span>
+          <span>Next lesson 1.3</span>
           <h2>Your first Java program</h2>
           <p>You’ve changed one Java instruction. Next, see how it fits inside a complete program.</p>
+          <a href={pathFor("java-foundations", "getting-started", "first-java-program")}>
+            Continue to Your first Java program
+          </a>
         </footer>
       </div>
     </article>
