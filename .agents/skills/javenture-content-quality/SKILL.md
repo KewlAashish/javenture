@@ -21,6 +21,12 @@ Before drafting, write this brief in working notes or the requested plan. No ext
 - **Experiment** — Which one change will separate that prediction from reality?
 - **Evidence** — What unfamiliar example will show understanding? What will the next lesson build on?
 
+## Classify before authoring
+
+For a rough idea or “what next?”, own the classification. Read [Adding content](../../../docs/ADDING_CONTENT.md). Look for duplicate coverage and placeholders in the full registry before proposing new content. Choose the smallest sufficient change: edit, activity, optional deep dive, lesson, chapter or module. If prerequisites are missing, recommend a bridge or deferral.
+
+Show the user the exact placement, existing content to reuse, reasoning, prerequisites, outcome, interaction and independent assessment. Distinguish a planned outline from a publishable unit. For a plan or review, stop there. For implementation ask for confirmation of the proposed scope before editing unless that specific proposal is already approved. Hand approved work to the addition workflow. Follow its separate PR approval step before any publication.
+
 ## Choose the right scope
 
 | Unit | Design decision | Evidence of completion |

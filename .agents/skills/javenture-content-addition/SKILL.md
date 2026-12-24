@@ -15,6 +15,13 @@ Deliver a working learning experience that fits the existing course. For a plan 
 4. For “next lesson”, traverse module, chapter and lesson arrays in order, including unavailable entries. The flattened `pages` list excludes placeholders. Check prerequisites, the previous lesson’s ending and the next lesson’s scope. Implement one requested unit. Keep future entries unavailable.
 5. Identify the learning outcome, misconception, interaction and transfer question before choosing components. Reuse the nearest published lesson for layout conventions.
 
+## Two approval checkpoints
+
+Follow [Adding content](../../../docs/ADDING_CONTENT.md) for examples. These checkpoints apply to content additions and revisions.
+
+1. **Scope.** Use the quality skill to classify the idea and present its placement, rationale, prerequisites, learner outcome, activity and assessment. Wait for approval before editing unless the user has already approved that specific proposal. If the scope materially changes, explain the change and reconfirm. Do not repeat approval for the same plan.
+2. **PR.** After section 6, show the branch and base, changed files, learner-visible result, completed checks, verification gaps, and draft PR title and description. Ask whether to push and open the PR, or push to the existing PR. Wait for explicit approval of this reviewed change before publishing. A request to implement alone is insufficient. Respect local-only requests. Avoid duplicate PRs. Do not merge without separate authorization.
+
 ## 2. Place files by ownership
 
 Use lowercase kebab-case for IDs and folders, PascalCase for React components and matching CSS, camelCase for exported values and helpers. Use stable topic names instead of sequence numbers. Reordering should preserve shared links.
