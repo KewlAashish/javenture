@@ -72,6 +72,12 @@ For example, a definition of a statement terminator leaves open whether moving c
 
 Before adding detail, identify the question it resolves. Prefer a short worked contrast over another paragraph of terminology. If an explanation depends on several future ideas, give the smallest accurate model now, state its boundary and defer the rest to the relevant lesson.
 
+## Teach one unfamiliar step at a time
+
+- **Work backwards from the hardest sentence.** Ask what the reader must already understand to explain it in their own words. Trace each dependency back to a familiar action. If the explanation of one new term introduces two more, demonstrate the action first. Even an optional section needs an understandable opening.
+- **Pause at the first change.** Let the reader inspect the input, the tool doing the work and its result before adding another moving part. Keep intermediate states visible or easy to revisit. Ask what would happen on the next attempt. For example, before explaining a runtime optimization, show which work repeats and which result could be reused. Label invented costs and thresholds as teaching assumptions.
+- **Compare equivalent responsibilities.** Hold the task, input and expected result constant. Trace one complete path first, then line up the others by job. Show what each command does, what it hides, what stays in memory and what survives on disk. Comparing an entire implementation with one compiler leaves the execution step unexplained. Close with a decision the difference affects.
+
 ## Design interactions that teach
 
 Choose the smallest interaction that exposes the concept.

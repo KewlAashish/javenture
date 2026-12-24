@@ -7,18 +7,27 @@ description: Audit Javenture lessons, lab behavior, quiz accuracy, learner exper
 
 State the branch, commit, working-tree changes included and review mode. For an independent review use a fresh session with the change and learner goal. If you authored the work, label this a self-review. A separate pass in one conversation is not independent.
 
-1. Read the lesson and preceding material as a beginner before consulting the author's assessment. Derive outcomes from the actual introduction, headings and promises. Identify terms or skills a beginner cannot yet know.
+1. Do the first-reading pass below before consulting the author's assessment or quiz keys. Derive outcomes from the actual introduction, headings and promises.
 2. Reconstruct a coverage table for each core outcome: where taught, what the learner changes, independent evidence and gaps. Compare with the approved brief. Flag cues that make guessing possible without reasoning. Solve each prompt before reading the key. Test plausible competing answers.
 3. As a Java reviewer, distinguish source, compiled behavior, simulated output and runtime assumptions. Verify examples with an appropriate JDK where possible. Include empty, boundary and failure cases. Check feedback for each wrong choice, hint usefulness and reset behavior. Never run untrusted learner code.
 4. Exercise the implementation. Check direct hash entry, refresh, previous and next links, disabled states, tab title, keyboard operation, focus, narrow screen, reduced motion, repeated attempts and navigation during playback. Look for corrupt punctuation in actual UTF-8 bytes before diagnosing terminal rendering. Check lint/build and the changed files. Distinguish source inspection, logic tests and real browser checks.
 5. Apply [the rubric](../../evaluations/rubric.md). Check [known failure patterns](../../evaluations/known-failure-patterns.md). Diagnose example anchoring only with evidence. Reuse of a successful teaching principle is fine. Avoid inferring model limitations from one output.
 
+## First-reading pass
+
+For a new lesson or substantial rewrite, seek a fresh reviewer with only the learner goal, lesson and preceding material. Use a separate session or explicitly authorized delegation under [the repository agreement](../../../AGENTS.md). If unavailable, perform the pass yourself and report independent review as pending. Continue the remaining checks.
+
+1. Close optional panels. At each decision, finish “I expect ___ because ___” using only what a reader has seen so far. An opening mystery may remain unresolved until the experiment. Check that the reader can explain it afterwards.
+2. Locate the earliest unsupported step. Quote the phrase or control, name the missing idea and suggest one concrete change. If several terms arrive together, try showing one intermediate result before naming the next tool. Repeat this check at the start of each new deep dive using only its stated prerequisites.
+3. For comparisons, follow the same input to the same outcome on every path. Check that each row answers the same question. A tool that hides a step can make it appear absent. Can the reader tell the difference?
+
+Report the first stumbling point or a successful prediction with its supporting passage. Distinguish a simulated first reading from feedback by an actual learner.
+
 ## Check the explanation against the audience
 
 Use the [audience and depth guidance](../javenture-content-quality/SKILL.md) during the passes above. Record the evidence in the existing coverage table and rubric.
 
-- **First-time reader.** Close optional panels. Start at the first example and follow each action through its result. Where does a symbol, command, implicit step or unexplained term first prevent a prediction or repair? Quote the relevant line and identify the smallest explanation needed there.
-- **Programmer coming from another environment.** Try one plausible alternative interpretation. Could different tool defaults, versions or language habits change the result? Check that the lesson states the decisive assumption before the exercise. Verify that a comparison covers the same task on both sides.
+- **Programmer coming from another environment.** Try one plausible alternative interpretation. Could different tool defaults, versions or language habits change the result? Check that the lesson states the decisive assumption before the exercise.
 - **Backend engineer.** Ask what problem the mechanism solves, what changes if a step is removed and what evidence distinguishes the result from a plausible competing explanation. Locate the worked example and an unfamiliar case that test this reasoning. Challenge claims of necessity or historical motivation. A design choice needs a defensible explanation of its consequences.
 
 Distinguish a missing prerequisite that prevents the core task from a worthwhile optional question. Recommend the smallest in-scope fix. Flag an overloaded detour when the learner must absorb unrelated machinery to reach the main idea. Reward explanatory value, regardless of word count or number of panels.
