@@ -69,9 +69,9 @@ export function testSetup(mission: Mission, setup: Setup) {
   if (mission.id === "version" && version < 21) return fail(command + "\nUnsupportedClassVersionError",
     "The JVM started. It cannot read the newer Java 21 class format. Keep the platform and try a runtime that understands this version.")
   if (build) {
-    const trace = command + "\nCreated Welcome.class\njava -cp . Welcome\n" + greeting
+    const trace = command + "\njava -cp . Welcome\n" + greeting
     return greeting === "Hello"
-      ? fail(trace, "The build and launch worked. The sign still says Hello. Choose another greeting and build again.")
+      ? fail(trace, "The compiler silently wrote Welcome.class and the launch worked. The sign still says Hello. Choose another greeting and build again.")
       : pass(trace, "javac created a class from your saved edit. The launcher ran that class. The JDK supplied both tools.")
   }
   if (mission.id === "deploy") return pass(command + "\nService ready",

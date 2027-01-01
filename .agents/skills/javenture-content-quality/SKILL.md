@@ -72,6 +72,14 @@ For example, a definition of a statement terminator leaves open whether moving c
 
 Before adding detail, identify the question it resolves. Prefer a short worked contrast over another paragraph of terminology. If an explanation depends on several future ideas, give the smallest accurate model now, state its boundary and defer the rest to the relevant lesson.
 
+## Let the reader discover the need
+
+For a central concept, hide its name and definition during planning. Could a reader explain why they would want this capability? Start with a concrete goal, a plausible attempt and the observable limit of that attempt. Let the reader predict, inspect evidence and revise their reasoning. Name the concept when it answers their question. Confirm the rule in plain language and test it in a different situation.
+
+A story alone gives no evidence. Let the learner try a competing idea when it would reveal a real trade-off. Distinguish a design exercise from a historical claim. Supply syntax and arbitrary names directly. Never require a beginner to guess an unfamiliar command.
+
+For each important command, show the starting files, exact invocation, actual output or explicit silence, and what changed or stayed unchanged. Explain unfamiliar arguments. When comparing flags, keep the input fixed. Give a reader a reason to inspect the result before revealing the conclusion. Label simulated, abbreviated and version-specific output.
+
 ## Teach one unfamiliar step at a time
 
 - **Work backwards from the hardest sentence.** Ask what the reader must already understand to explain it in their own words. Trace each dependency back to a familiar action. If the explanation of one new term introduces two more, demonstrate the action first. Even an optional section needs an understandable opening.

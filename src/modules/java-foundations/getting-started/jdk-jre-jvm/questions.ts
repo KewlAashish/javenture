@@ -2,6 +2,42 @@ import type { Question } from "../../../../types/curriculum"
 
 export const questions: Question[] = [
   {
+    id: "preserve-evidence",
+    title: "Which alert did the build capture?",
+    description: "Bell.java contains a newer message. The original Bell.class has a main method that prints one fixed message. You must identify that message without running the class or replacing it. Which command gives you the evidence?",
+    hint: "Can a list of method names tell you which text the method loads?",
+    correctOptionId: "code",
+    options: [
+      { id: "outline", text: "javap Bell", explanation: "This confirms the method exists. Request the instructions to see which constant it loads." },
+      { id: "compile", text: "javac Bell.java", explanation: "A successful rebuild would replace the evidence you are trying to inspect." },
+      { id: "code", text: "javap -c Bell", explanation: "Read the instructions in main. Follow the text loaded by ldc to the print call. The class stays unchanged." }
+    ]
+  },
+  {
+    id: "read-evidence",
+    title: "Which alert is live?",
+    description: "The editor shows Quiet. A shortened listing of Bell.class shows getstatic (System.out), ldc (String Evacuate), then invokevirtual (println). What happens when you launch this class without rebuilding?",
+    hint: "Which instruction supplies the text to the print call?",
+    correctOptionId: "evacuate",
+    options: [
+      { id: "quiet", text: "It prints Quiet.", explanation: "That word is in the editor. The launch uses the instructions already in Bell.class." },
+      { id: "evacuate", text: "It prints Evacuate.", explanation: "The ldc instruction loads Evacuate. The next instruction sends that text to println." },
+      { id: "none", text: "It stops because the files disagree.", explanation: "The class launch does not compare its message with the source. It can run even when the source is absent." }
+    ]
+  },
+  {
+    id: "archive",
+    title: "The old announcement returns",
+    description: "A station rebuilt Board.class and the local launch shows Platform 4. A launch from station.jar still shows Platform 2. The archive was created before the edit. Both versions print a fixed message. What should the team try?",
+    hint: "Which copy does the station actually launch?",
+    correctOptionId: "replace",
+    options: [
+      { id: "replace", text: "Repackage the rebuilt class and test the archive.", explanation: "The archive contains a snapshot. Replacing it and launching from it verifies the copy that matters." },
+      { id: "rebuild", text: "Compile the same source in the local folder again.", explanation: "The local class already prints Platform 4. Recompiling locally leaves the archive untouched." },
+      { id: "list", text: "List the files inside the archive again.", explanation: "A listing can confirm the name Board.class, but it cannot replace that file or verify its message." }
+    ]
+  },
+  {
     id: "ticket-desk",
     title: "The missing ticket printer",
     description: "Two counters have the same printer, Java runtime and ticket app. Both display the menu. Only counter A prints. Its package includes Tickets.jar and the supplier’s PrintSupport.jar. Counter B has only Tickets.jar and reports that it cannot load PrintSupport. What should the team deliver to B first?",

@@ -23,6 +23,12 @@ For a new lesson or substantial rewrite, seek a fresh reviewer with only the lea
 
 Report the first stumbling point or a successful prediction with its supporting passage. Distinguish a simulated first reading from feedback by an actual learner.
 
+## Test the discovery path
+
+Temporarily cover the solution. Record the first point where the learner can infer the missing capability, the evidence available at that point, and a plausible wrong prediction. Check whether a retry distinguishes that prediction from the correct one. Flag decorative stories, answers given away before a decision, and guesses that require untaught syntax.
+
+Trace each important command from its starting state through the displayed output to its effect on files and the running process. Verify silent success, errors, repeated actions and reset where applicable. A paraphrase of output alone is insufficient. Check that a fresh task requires the reader to interpret evidence.
+
 ## Check the explanation against the audience
 
 Use the [audience and depth guidance](../javenture-content-quality/SKILL.md) during the passes above. Record the evidence in the existing coverage table and rubric.

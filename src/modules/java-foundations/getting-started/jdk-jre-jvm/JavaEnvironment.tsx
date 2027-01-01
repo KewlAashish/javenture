@@ -2,6 +2,7 @@ import type { LessonProps } from "../../../../types/curriculum"
 import LessonHeader from "../../../../components/layout/LessonHeader"
 import DeepDive from "../../../../components/learning/DeepDive"
 import QuestionCard from "../../../../components/learning/QuestionCard"
+import ComponentLab from "./ComponentLab"
 import ToolShelf from "./ToolShelf"
 import EnvironmentLab from "./EnvironmentLab"
 import { questions } from "./questions"
@@ -13,7 +14,7 @@ export default function JavaEnvironment(props: LessonProps) {
       <LessonHeader {...props}
         introduction="Your friend can run your sign but can’t rebuild it. Is Java installed?"
         description="Find out which tools each computer needs. Then repair a broken setup without changing your own machine."
-        duration={28}
+        duration={36}
       />
       <div className="lesson-content">
         <section className="lesson-section">
@@ -81,11 +82,11 @@ Command not found: javac`}</code></pre>
         <section className="lesson-section">
           <span className="section-label">03 · What comes in the box?</span>
           <h2>Run the sign or build a new one?</h2>
+          <ComponentLab />
           <p>The shop needs a launcher, the JVM, the standard libraries and supporting files.
             Together they provide a <strong>Java Runtime Environment (JRE)</strong>. A runtime is the collection
             of software that lets the application run.</p>
-          <p>Your teammate also needs a source compiler. A <strong>Java Development Kit (JDK)</strong>
-            includes runtime capabilities and tools for building, inspecting and packaging programs.
+          <p>Your teammate also needs a source compiler. A <strong>Java Development Kit (JDK)</strong> includes runtime capabilities and tools for building, inspecting and packaging programs.
             One full JDK covers both jobs here.</p>
           <div className="kit-stack">
             <strong>JDK · Develop and run</strong>
@@ -98,9 +99,7 @@ Command not found: javac`}</code></pre>
           <p>This picture groups capabilities. It is <em>not</em> a directory map. In a modern JDK
             you may see a single <code>bin</code> folder for commands and no separate <code>jre</code> folder.
             You don’t need to install a second JVM just because that folder is absent.</p>
-          <p>Try the tools below in any order. Each card starts with both Welcome files in the same folder.
-            These are worked examples. You can explore them without entering commands on your computer.</p>
-          <ToolShelf />
+
           <div className="deep-dive-list">
             <DeepDive title="Why might a server use a smaller installation?">
               <p>A build machine can compile a service once and send its packaged application to many servers.
@@ -114,7 +113,56 @@ Command not found: javac`}</code></pre>
         </section>
 
         <section className="lesson-section">
-          <span className="section-label">04 · Two different compilers</span>
+          <span className="section-label">04 · Inspect the evidence</span>
+          <h2>Which word is inside the class file?</h2>
+          <p>Back on the development computer, you changed the greeting from Closed to Open.
+            The sign still prints Closed. Before rebuilding, you want to prove which version is in
+            the class file. A rebuild would overwrite your evidence.</p>
+          <pre><code>{'System.out.println("Open");'}</code></pre>
+          <p>That line comes from the saved source. Opening the class file as text might reveal
+            a few words, but how would you know which word the program actually uses?
+            You need a tool that reads the binary format and displays the instructions.</p>
+          <p>The JDK provides a <strong>disassembler</strong> called <code>javap</code>.
+            Try it with just the class name. Can you prove which message will appear from that listing alone?</p>
+          <ToolShelf />
+          <h3>Read the evidence one instruction at a time</h3>
+          <p>The numbers on the left are positions inside the method. Numbers after # point into
+            the class file’s table of constants and references. The text after // is a note added by
+            the disassembler. The program does not print those notes.</p>
+          <ol className="inspect-steps">
+            <li><code>getstatic</code> retrieves the output destination, System.out.</li>
+            <li><code>ldc</code> loads a constant. Look beside it for the exact message.</li>
+            <li><code>invokevirtual</code> calls println here, using that message.</li>
+            <li><code>return</code> finishes main.</li>
+          </ol>
+          <p>Use <code>javac Welcome.java</code> to rebuild, then inspect again.
+            The note beside <code>ldc</code> changes from Closed to Open. Only the class launch
+            actually runs this version of main. Inspection reads its instructions.</p>
+          <h3>Can two working copies disagree?</h3>
+          <p>Reset the workbench. Use <code>jar</code> to create a Java archive, a package of files.
+            The option <code>--file</code> names the package. The final argument to the create command
+            selects the file to copy into it. List its contents, then rebuild only the local class.</p>
+          <p>Predict both launches before trying them. The dot searches this folder.
+            Using <code>sign.jar</code> instead searches only that archive for Welcome.
+            Can you make both launches print Open without editing the source again?</p>
+          <div className="deep-dive-list">
+            <DeepDive title="Why did the two launches disagree?">
+              <p>Creating an archive captures a copy of the class at that moment.
+                After rebuilding, repeat the create command to replace the old archive.
+                Test the packaged copy again. This archive has no designated start class,
+                so the command names Welcome explicitly.</p>
+            </DeepDive>
+            <DeepDive title="Could I try a line without rebuilding anything?">
+              <p>Reset the files and choose jshell. The example starts an interactive Java session,
+                enters a print statement at the jshell&gt; prompt and exits with /exit.
+                Predict the next local launch. JShell printed Open from its own snippet.
+                It left the original class on disk untouched.</p>
+            </DeepDive>
+          </div>
+        </section>
+
+        <section className="lesson-section">
+          <span className="section-label">05 · Two different compilers</span>
           <h2>Could the JVM’s compiler rebuild the sign?</h2>
           <p>Imagine a busy service that calculates a delivery charge on every request. When the service
             starts, a JVM such as HotSpot can use an <strong>interpreter</strong>. This is a program that
@@ -136,7 +184,7 @@ Command not found: javac`}</code></pre>
         </section>
 
         <section className="lesson-section">
-          <span className="section-label">05 · Five hands-on missions</span>
+          <span className="section-label">06 · Five hands-on missions</span>
           <h2>Build a Java environment</h2>
           <p>Before installing anything, ask where the failure occurred. The terminal searches a list of
             folders called <strong>PATH</strong> to find commands. Giving the full location of a program
@@ -151,7 +199,7 @@ Command not found: javac`}</code></pre>
         </section>
 
         <section className="lesson-section">
-          <span className="section-label">06 · Read the label</span>
+          <span className="section-label">07 · Read the label</span>
           <h2>Why are there so many Java downloads?</h2>
           <p>A specification describes the rules compatible implementations agree to follow.
             <strong> OpenJDK</strong> is an open-source project where people build an implementation of

@@ -78,6 +78,13 @@ export default function JavaExecution(props: LessonProps) {
           <p>One solution is to translate the program directly into <strong>native code</strong>, instructions
             for a particular kind of processor. Two common processor families, x64 and ARM64, use different
             instruction sets. A native program also depends on its operating system for services such as output.</p>
+          <p>Imagine supporting twenty programs on two kinds of processor. You build a native
+            version of each program for each target. Now add a third kind of processor.
+            Which programs would need a new build?</p>
+          <p>Suppose all twenty programs used a common instruction set instead. What would the
+            third computer need to understand it? One piece of software on that computer could
+            carry out those instructions for all twenty programs. You would have to supply and
+            maintain that software on every platform you support.</p>
           <p>Java’s usual toolchain splits the work. The compiler translates source into <strong>bytecode</strong>,
             instructions for a software-defined computer called the <strong>Java Virtual Machine (JVM)</strong>.
             A JVM built for the target computer carries them out. This lets us send the same class file to

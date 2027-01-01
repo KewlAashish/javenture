@@ -34,6 +34,9 @@ export default function JitLab() {
       <p>On the next call the interpreter can follow the same instructions again.
         Repeatedly figuring out which operation to perform takes work. What if we prepared
         a sequence of native instructions for this method once and reused it?</p>
+      <p>Consider preparing native instructions for every method before serving the first customer.
+        What happens if the shop closes after one request and most methods never run?
+        You paid to prepare code nobody used. Waiting until you see repeated work is another option.</p>
       <h3>Would the preparation pay for itself?</h3>
       <p>Try it with made-up units of work. Interpreting one call costs 10.
         Preparing native code costs 100 once, then each call using it costs 2.
