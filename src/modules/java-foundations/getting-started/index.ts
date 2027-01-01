@@ -34,7 +34,8 @@ export const gettingStarted: Chapter = {
     {
       id: "jdk-jre-jvm",
       title: "JDK, JRE and JVM",
-      available: false
+      available: true,
+      Page: lazy(() => import("./jdk-jre-jvm/JavaEnvironment"))
     },
     {
       id: "program-structure",

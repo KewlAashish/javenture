@@ -1,0 +1,94 @@
+.env-lab {
+  margin-block: 28px;
+  padding: clamp(14px, 3vw, 28px);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.env-lab h3 {
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid var(--color-border);
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.env-lab p {
+  max-width: 74ch;
+  margin-block: 12px;
+}
+
+.env-lab .env-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.env-lab label {
+  display: block;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.env-lab .env-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.env-lab button,
+.env-lab select {
+  cursor: pointer;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.env-lab select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.env-lab button[aria-pressed="true"],
+.env-lab .env-test {
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+}
+
+.env-lab button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.env-lab :is(button, select):focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.env-lab pre {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-sidebar);
+  color: var(--color-text-inverse);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+
+.env-lab .env-note {
+  border-top: 1px solid var(--color-border);
+  margin: 20px 0 0;
+  padding-top: 14px;
+  font-size: 0.91rem;
+  color: var(--color-text-secondary);
+}
