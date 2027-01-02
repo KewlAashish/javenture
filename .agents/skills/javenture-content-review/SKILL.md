@@ -23,6 +23,10 @@ For a new lesson or substantial rewrite, seek a fresh reviewer with only the lea
 
 Report the first stumbling point or a successful prediction with its supporting passage. Distinguish a simulated first reading from feedback by an actual learner.
 
+## Read for a human voice
+
+Read a difficult passage aloud as a first-time learner. Which question would you ask next? Identify where the explanation answers it or skips a step. Cut story details that do not change the decision and replace unexplained terminology with a concrete example. For coding objectives, check that learners can construct, test and repair a solution without first seeing the answer. Test valid alternatives against the stated exercise constraints.
+
 ## Test the discovery path
 
 Temporarily cover the solution. Record the first point where the learner can infer the missing capability, the evidence available at that point, and a plausible wrong prediction. Check whether a retry distinguishes that prediction from the correct one. Flag decorative stories, answers given away before a decision, and guesses that require untaught syntax.

@@ -1,3 +1,4 @@
+import { pathFor } from "../../../index"
 import type { LessonProps } from "../../../../types/curriculum"
 import LessonHeader from "../../../../components/layout/LessonHeader"
 import DeepDive from "../../../../components/learning/DeepDive"
@@ -231,10 +232,13 @@ javac 17.0.12`}</code></pre>
           ))}
         </section>
         <footer className="lesson-ending">
-          <span>Coming next · Lesson 1.6</span>
+          <span>Next lesson 1.6</span>
           <h2>Program structure</h2>
           <p>You can now choose the tools to build and run a program. How do you organize the code
             when one class needs to do several jobs?</p>
+          <a href={pathFor("java-foundations", "getting-started", "program-structure")}>
+            Continue to Program structure
+          </a>
         </footer>
       </div>
     </article>
