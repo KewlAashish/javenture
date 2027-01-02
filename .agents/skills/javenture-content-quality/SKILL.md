@@ -80,6 +80,12 @@ A story alone gives no evidence. Let the learner try a competing idea when it wo
 
 For each important command, show the starting files, exact invocation, actual output or explicit silence, and what changed or stayed unchanged. Explain unfamiliar arguments. When comparing flags, keep the input fixed. Give a reader a reason to inspect the result before revealing the conclusion. Label simulated, abbreviated and version-specific output.
 
+## Write for someone sitting beside you
+
+Read the explanation aloud. Begin with what the learner can see or try. Follow the question that observation naturally raises. Explain one unfamiliar idea at a time in everyday words before giving its technical name. If a direct sentence or a tiny example does the job, stop there.
+
+Use a story only when its details affect the learner's decision. Avoid invented urgency, generic praise, repeated rhetorical questions and a compulsory production incident. Vary the pace. A short worked example can be enough. Offer a hint before revealing a solution. When the goal is writing code, give the learner room to write and revise their own version. Explain the boundary between a template checker and the language itself.
+
 ## Teach one unfamiliar step at a time
 
 - **Work backwards from the hardest sentence.** Ask what the reader must already understand to explain it in their own words. Trace each dependency back to a familiar action. If the explanation of one new term introduces two more, demonstrate the action first. Even an optional section needs an understandable opening.

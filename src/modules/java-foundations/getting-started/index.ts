@@ -40,7 +40,8 @@ export const gettingStarted: Chapter = {
     {
       id: "program-structure",
       title: "Program structure",
-      available: false
+      available: true,
+      Page: lazy(() => import("./program-structure/ProgramStructure"))
     },
     {
       id: "printing-output",
